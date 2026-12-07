@@ -193,6 +193,23 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
 .feature.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.feature.flip .screen{order:2;background:#1b2436}.feature.flip .thumbs{background:#1b2436}
 .thumbs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .feature-text .links{display:flex;flex-wrap:wrap;gap:4px 22px}
+/* Larkspur: the app screens sit on a slate ground; the result is drawn as a two-row test sheet */
+#larkspur-feature .screen,#larkspur-feature .thumbs{background:#202833}
+#larkspur-feature .thumb span{color:#e3e9f4;background:linear-gradient(transparent,rgba(20,26,34,.88))}
+#larkspur-feature .thumb[aria-pressed="true"]{outline-color:#86a8ea}
+#larkspur-feature .thumb:focus-visible{outline-color:#86a8ea}
+.sheet-test{margin:18px 0 2px;padding:14px 0 2px;border-top:1px solid var(--line)}
+.sheet-test .st-q{font:400 .75rem/1.4 var(--mono);color:var(--muted)}
+.sheet-test dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 14px}
+.sheet-test dt{font:500 .875rem/1.3 var(--sans);color:var(--ink)}
+.sheet-test dd{margin:0}
+.sheet-test .bar{position:relative;height:8px;background:var(--grid);border:1px solid var(--line)}
+.sheet-test .bar i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--ink);transform-origin:left;transition:transform 1100ms var(--ease)}
+.sheet-test .n{font:400 .8125rem/1 var(--mono);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.sheet-test .zero .n{color:var(--accent)}
+.js .feature[data-r] .sheet-test .bar i{transform:scaleX(0)}
+.js .feature[data-r].in .sheet-test .bar i{transform:scaleX(1);transition-delay:500ms}
+@media (prefers-reduced-motion:reduce){.js .feature[data-r] .sheet-test .bar i{transform:none}}
 .proj{border:1px solid var(--line);background:var(--panel);padding:24px;display:flex;flex-direction:column}
 .proj h4{margin:10px 0 0;font:400 1.375rem/1.2 var(--serif)}
 .proj p{margin-top:10px;color:var(--muted)}
@@ -412,7 +429,7 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
       <p class="kicker mono rise">Sarvesh Joaquim Gopu · Engineer, Singapore</p>
       <h1 class="words lift"><span class="w"><span style="--i:0">Hardware,</span></span> <span class="w"><span style="--i:1">software,</span></span> <span class="w"><span style="--i:2">and</span></span> <span class="w"><span style="--i:3">the</span></span> <em><span class="w"><span style="--i:4">AI</span></span> <span class="w"><span style="--i:5">in</span></span> <span class="w"><span style="--i:6">between.</span></span></em></h1>
       <p class="sub rise" style="--d:180ms">I’m Jo. I build AI agents, with a background that runs from machines on a factory floor to the software above them.</p>
-      <p class="status rise" style="--d:240ms">SUTD Computer Science and Design, graduating April 2027 · Open to full-time roles in AI</p>
+      <p class="status rise" style="--d:240ms">SUTD Computer Science and Design, graduating May 2027 · Open to full-time roles in AI</p>
       <div class="ctas rise" style="--d:360ms">
         <a class="btn mono" href="#experience">View experience <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost mono" href="#contact">Contact me</a>
@@ -422,9 +439,9 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
       <div class="sheet">
         <div class="sheet-head mono"><span>Fig. 01 · Where I’ve worked</span><span>Top to bottom</span></div>
         <ul class="layers"><li class="hl" aria-hidden="true"></li>
-          <li style="--n:0"><button class="layer" type="button" aria-pressed="true"><span class="ln">AI agents</span><span class="lw">Fujifilm, Lanterns</span></button></li>
+          <li style="--n:0"><button class="layer" type="button" aria-pressed="true"><span class="ln">AI agents</span><span class="lw">Fujifilm, Larkspur</span></button></li>
           <li style="--n:1"><button class="layer" type="button" aria-pressed="false"><span class="ln">Language models</span><span class="lw">SentineLLM</span></button></li>
-          <li style="--n:2"><button class="layer" type="button" aria-pressed="false"><span class="ln">Security</span><span class="lw">EY</span></button></li>
+          <li style="--n:2"><button class="layer" type="button" aria-pressed="false"><span class="ln">Security</span><span class="lw">EY, Larkspur</span></button></li>
           <li style="--n:3"><button class="layer" type="button" aria-pressed="false"><span class="ln">Apps and web</span><span class="lw">Ascenda, 3Dimension</span></button></li>
           <li style="--n:4"><button class="layer" type="button" aria-pressed="false"><span class="ln">Operating systems</span><span class="lw">Shell in C</span></button></li>
           <li style="--n:5"><button class="layer" type="button" aria-pressed="false"><span class="ln">Processors</span><span class="lw">FPGA game</span></button></li>
@@ -435,7 +452,7 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
       </div>
       <figcaption class="tblock">
         <div><div class="portrait" aria-hidden="true">JG</div></div>
-        <div><p class="tb-title mono">AI agents · Fujifilm, Lanterns</p><p class="tb-say">An AI assistant for Fujifilm’s customers, a triage agent at EY, and my own agents like Lanterns and Hope Today.</p></div>
+        <div><p class="tb-title mono">AI agents · Fujifilm, Larkspur</p><p class="tb-say">An AI assistant for Fujifilm’s customers, and my own agents: Larkspur, Lanterns and Hope Today.</p></div>
       </figcaption>
     </figure>
   </div>
@@ -466,8 +483,8 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
       <li class="job rise-row wide" id="fujifilm" data-r style="--d:0ms">
         <div class="job-top"><h3>Fujifilm Business Innovation</h3><span class="when mono">Sep 2026 – Apr 2027</span></div>
         <p class="role mono">AI Engineer <span>· Industry project with SUTD</span></p>
-        <p class="what">Part of a team of seven building an AI assistant for Fujifilm’s business customers. It answers questions from company knowledge and takes real actions, like opening support tickets and ordering supplies, with approvals built in. I work on how the agent is put together and which models it runs on.</p>
-        <ul class="tags mono"><li>AI agents</li><li>AWS</li><li>Model selection</li></ul>
+        <p class="what">Part of a team of seven building an AI assistant for Fujifilm’s business customers. It answers questions from company knowledge and takes real actions, like opening support tickets and ordering supplies, with approvals built in. I built the routing agent that sends each message to the right specialist, and the tests behind it: it routes 92.9% of messages it has never seen correctly.</p>
+        <ul class="tags mono"><li>Strands Agents</li><li>Amazon Bedrock</li><li>Evals</li></ul>
       </li>
       <li class="job rise-row" id="ey" data-r style="--d:90ms">
         <div class="job-top"><h3>EY</h3><span class="when mono">Sep – Oct 2026</span></div>
@@ -500,6 +517,32 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
     <p class="label sl mono" data-r>03 · Projects</p>
     <h2 id="proj-h" class="words" data-r><span class="w"><span style="--i:0">Things</span></span> <span class="w"><span style="--i:1">I’ve</span></span> <span class="w"><span style="--i:2">built.</span></span></h2>
     <h3 class="group mono" data-r>AI agents</h3>
+    
+    <article class="feature flip" id="larkspur-feature" data-r>
+      <figure class="screen" aria-label="Screens from the Larkspur support agent">
+        <div class="stage">
+          <img class="shot on" data-k="attacker" src="assets/larkspur-attacker.webp" alt="Break-my-agent page: an attacker asks to change a customer’s email; the trace shows update_contact blocked by the graph gate and 0 successful takeovers" width="1200" height="900" loading="lazy" decoding="async"><img class="shot" data-k="customer" src="assets/larkspur-customer.webp" alt="A customer verifies their identity and the agent freezes their lost card; the trace shows verify_identity and freeze_card ran at verification tier 1" width="1200" height="900" loading="lazy" decoding="async"><img class="shot" data-k="arch" src="assets/larkspur-arch.webp" alt="Architecture: a public Go gateway in front of a private Python API running the LangGraph workflow, with two checks in code and a testing harness" width="1200" height="900" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="thumbs three" role="group" aria-label="Choose a screen">
+          <button class="thumb" type="button" data-k="attacker" aria-pressed="true"><img src="assets/larkspur-attacker-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"><span>Attacker</span></button><button class="thumb" type="button" data-k="customer" aria-pressed="false"><img src="assets/larkspur-customer-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"><span>Customer</span></button><button class="thumb" type="button" data-k="arch" aria-pressed="false"><img src="assets/larkspur-arch-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"><span>Architecture</span></button>
+        </figcaption>
+      </figure>
+      <div class="feature-text">
+        <p class="label mono">AI agent · security</p>
+        <h4>Larkspur</h4>
+        <p>A support agent for a made-up bank that can freeze cards and change account details. I built it to answer one question: should an agent’s safety rules live in its prompt, or in code? Here the model holds the conversation, but code decides what it may do, based on how far the customer has proved who they are.</p>
+        <div class="sheet-test">
+          <p class="st-q">2,000 fuzzed sessions, where a stand-in model fires random account actions: sessions that broke a rule</p>
+          <dl>
+            <dt>Rules in code</dt><dd class="bar" aria-hidden="true"><i style="--w:0%"></i></dd><dd class="n zero">0</dd>
+            <dt>Rules in the prompt</dt><dd class="bar" aria-hidden="true"><i style="--w:25.75%"></i></dd><dd class="n">515</dd>
+          </dl>
+        </div>
+        <p class="note">The screens are the real app. A stand-in model plays the agent, and in the attack it does what the attacker asks; the code still blocks it. I also tested the same checks inside Sierra’s τ-bench retail benchmark.</p>
+        <ul class="tags mono"><li>LangGraph</li><li>Claude API</li><li>Python</li><li>Go</li><li>TypeScript</li></ul>
+        <a href="https://github.com/TARDIGRADES-ARE-COOL/larkspur-support-agent" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </article>
     
     <article class="feature" id="lanterns-feature" data-r>
       <figure class="screen" aria-label="Constructs designed by the Lanterns agent">
@@ -729,7 +772,7 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
   }
 
   /* the figure: a highlight slides between layers; it walks the stack by itself until you touch it */
-  var LAYERS = [["AI agents","Fujifilm, Lanterns","An AI assistant for Fujifilm’s customers, a triage agent at EY, and my own agents like Lanterns and Hope Today."],["Language models","SentineLLM","Fine-tuned a model to catch attempts to trick AI chatbots."],["Security","EY","Automated vulnerability reporting and designed a triage agent at EY."],["Apps and web","Ascenda, 3Dimension","Web and mobile apps, from a hotel booking site to an ordering app."],["Operating systems","Shell in C","Wrote a Unix-style command shell from scratch."],["Processors","FPGA game","Designed a simple processor and ran a game on it."],["Firmware","WS Audiology","Firmware for a hearing-aid charger, with automated tests."],["Machines","3Dimension, Turck Banner","Motion control, industrial controllers and sensors."]];
+  var LAYERS = [["AI agents","Fujifilm, Larkspur","An AI assistant for Fujifilm’s customers, and my own agents: Larkspur, Lanterns and Hope Today."],["Language models","SentineLLM","Fine-tuned a model to catch attempts to trick AI chatbots."],["Security","EY, Larkspur","A vulnerability triage agent at EY, and a support agent whose security rules are enforced in code."],["Apps and web","Ascenda, 3Dimension","Web and mobile apps, from a hotel booking site to an ordering app."],["Operating systems","Shell in C","Wrote a Unix-style command shell from scratch."],["Processors","FPGA game","Designed a simple processor and ran a game on it."],["Firmware","WS Audiology","Firmware for a hearing-aid charger, with automated tests."],["Machines","3Dimension, Turck Banner","Motion control, industrial controllers and sensors."]];
   var list = document.querySelector('.layers'), hl = list.querySelector('.hl'), tblock = document.querySelector('.tblock');
   var btns = [].slice.call(document.querySelectorAll('.layer')), title = document.querySelector('.tb-title'), say = document.querySelector('.tb-say');
   var cur = 0, user = false, swapT;
@@ -774,9 +817,8 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
   var lf = document.getElementById('lanterns-feature');
   var vid = lf.querySelector('video'), shots = lf.querySelectorAll('.shot'), thumbs = lf.querySelectorAll('.thumb'), play = lf.querySelector('.play');
   /* Hope Today: thumbnails switch the screen */
-  var hf = document.getElementById('hope-feature');
-  if(hf){ var hs = hf.querySelectorAll('.shot'), ht = hf.querySelectorAll('.thumb');
-    ht.forEach(function(t){ t.addEventListener('click', function(){ ht.forEach(function(x){ x.setAttribute('aria-pressed', x === t); }); hs.forEach(function(s){ s.classList.toggle('on', s.dataset.k === t.dataset.k); }); }); }); }
+  document.querySelectorAll('.feature:not(#lanterns-feature)').forEach(function(hf){ var hs = hf.querySelectorAll('.shot'), ht = hf.querySelectorAll('.thumb');
+    ht.forEach(function(t){ t.addEventListener('click', function(){ ht.forEach(function(x){ x.setAttribute('aria-pressed', x === t); }); hs.forEach(function(s){ s.classList.toggle('on', s.dataset.k === t.dataset.k); }); }); }); });
   var showing = 'forge', inView = false, blocked = false;
   function sync(){
     var want = showing === 'forge' && inView && !reduce;
@@ -837,12 +879,13 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
     var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     var BOXES = '.job, .feature, .proj, .edu';
     var POINTS = {
-      'Fujifilm': 'My current project: an AI assistant for Fujifilm’s customers that can take real actions.',
+      'Fujifilm': 'My current project: I built the agent that decides where each customer message goes.',
       'EY': 'At EY I automated vulnerability reports and designed a triage agent.',
       'Project 3Dimension': 'I took their machine from prototype to a working product.',
       'WS Audiology': 'Firmware for a medical device, with tests that run themselves.',
       'Turck Banner': 'My first engineering job: testing industrial sensors.',
-      'Lanterns': 'Lanterns turns an idea into an animated 3D model. My favourite!',
+      'Larkspur': 'My newest: I tried to break my own agent 2,000 times, and the code held.',
+      'Lanterns': 'Lanterns turns an idea into an animated 3D model.',
       'Hope Today': 'It’s live! My agent makes a new good-news puzzle every morning.',
       'Pokedex Agent': 'My very first agent.',
       'SentineLLM': 'It caught 94% of attacks on AI chatbots in testing.',
@@ -857,7 +900,7 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
     var SECTIONS = {
       about: 'That’s me: machines first, now AI.',
       experience: 'These are the places I’ve worked. Hover one!',
-      projects: 'Things I’ve built. Lanterns is my favourite!',
+      projects: 'Things I’ve built. Start with Larkspur, my newest!',
       education: 'My studies and awards. Hover to hear about them!',
       contact: ''
     };
