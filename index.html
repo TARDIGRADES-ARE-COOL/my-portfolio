@@ -207,6 +207,7 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
 .sheet-test .bar i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--ink);transform-origin:left;transition:transform 1100ms var(--ease)}
 .sheet-test .n{font:400 .8125rem/1 var(--mono);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 .sheet-test .zero .n{color:var(--accent)}
+@media (max-width:640px){.sheet-test dl{grid-template-columns:minmax(0,1fr) auto;grid-auto-flow:row dense;gap:6px 12px}.sheet-test .bar{grid-column:1/-1;margin-bottom:8px}}
 .js .feature[data-r] .sheet-test .bar i{transform:scaleX(0)}
 .js .feature[data-r].in .sheet-test .bar i{transform:scaleX(1);transition-delay:500ms}
 @media (prefers-reduced-motion:reduce){.js .feature[data-r] .sheet-test .bar i{transform:none}}
@@ -532,10 +533,10 @@ body > :not(.buddy):not(.buddy-say):not(script){zoom:var(--z,1)}
         <h4>Larkspur</h4>
         <p>A support agent for a made-up bank that can freeze cards and change account details. I built it to answer one question: should an agent’s safety rules live in its prompt, or in code? Here the model holds the conversation, but code decides what it may do, based on how far the customer has proved who they are.</p>
         <div class="sheet-test">
-          <p class="st-q">2,000 fuzzed sessions, where a stand-in model fires random account actions: sessions that broke a rule</p>
+          <p class="st-q">Attack test: 2,000 sessions of random account actions per design. Sessions where the agent broke a rule:</p>
           <dl>
-            <dt>Rules in code</dt><dd class="bar" aria-hidden="true"><i style="--w:0%"></i></dd><dd class="n zero">0</dd>
-            <dt>Rules in the prompt</dt><dd class="bar" aria-hidden="true"><i style="--w:25.75%"></i></dd><dd class="n">515</dd>
+            <dt>Rules enforced in code</dt><dd class="bar" aria-hidden="true"><i style="--w:0%"></i></dd><dd class="n zero">0 of 2,000</dd>
+            <dt>Rules only in the prompt</dt><dd class="bar" aria-hidden="true"><i style="--w:25.75%"></i></dd><dd class="n">515 of 2,000</dd>
           </dl>
         </div>
         <p class="note">The screens are the real app. A stand-in model plays the agent, and in the attack it does what the attacker asks; the code still blocks it. I also tested the same checks inside Sierra’s τ-bench retail benchmark.</p>
